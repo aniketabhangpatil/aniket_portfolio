@@ -1,0 +1,64 @@
+CREATE DATABASE IF NOT EXISTS aniket_portfolio_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE aniket_portfolio_db;
+
+CREATE TABLE IF NOT EXISTS admins (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS settings (
+  `key` VARCHAR(100) PRIMARY KEY,
+  `value` TEXT
+);
+CREATE TABLE IF NOT EXISTS projects (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(190) NOT NULL,
+  description TEXT,
+  tech VARCHAR(500),
+  github_url VARCHAR(500),
+  live_url VARCHAR(500),
+  image_url VARCHAR(500),
+  featured TINYINT(1) DEFAULT 0,
+  sort_order INT DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS certificates (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(190) NOT NULL,
+  issuer VARCHAR(190),
+  issue_date VARCHAR(50),
+  credential_url VARCHAR(500),
+  image_url VARCHAR(500),
+  sort_order INT DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS skills (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  category VARCHAR(100) DEFAULT 'General',
+  level INT DEFAULT 70,
+  sort_order INT DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS education (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  degree VARCHAR(190) NOT NULL,
+  institution VARCHAR(190),
+  period VARCHAR(100),
+  description TEXT,
+  sort_order INT DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS social_links (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  platform VARCHAR(80) NOT NULL,
+  url VARCHAR(500) NOT NULL,
+  sort_order INT DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS messages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(190) NOT NULL,
+  subject VARCHAR(190),
+  message TEXT NOT NULL,
+  is_read TINYINT(1) DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

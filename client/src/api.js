@@ -7,14 +7,5 @@ api.interceptors.request.use((cfg) => {
   if (t) cfg.headers.Authorization = `Bearer ${t}`;
   return cfg;
 });
-export const errMsg = (e) => {
-  const error = e?.response?.data?.error;
-
-  if (typeof error === 'string') return error;
-  if (error && typeof error === 'object') {
-    return error.message || 'Something went wrong';
-  }
-
-  return e?.message || 'Something went wrong';
-};
+export const errMsg = (e) => e?.response?.data?.error || e?.message || 'Something went wrong';
 export default api;
